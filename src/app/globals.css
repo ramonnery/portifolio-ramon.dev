@@ -1,26 +1,222 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Taisho Chiaroscuro — 70% Atmospheric Base */
+  --sumi: #0d0f14;
+  --night: #141923;
+  --wood: #1a1e26;
+  --slate-mist: #2a3140;
+  --washi: #eae4d7;
+  --ash: #a6a094;
+  --ink-contour: #080a0e;
+
+  /* Elemental Focal Accent (30% controlled) & Hanko Seal */
+  --ember: #d97736;
+  --ember-bright: #e89c54;
+  --ember-glow: rgba(217, 119, 54, 0.16);
+  --hanko: #b9382c;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-sumi: var(--sumi);
+  --color-night: var(--night);
+  --color-wood: var(--wood);
+  --color-slate-mist: var(--slate-mist);
+  --color-washi: var(--washi);
+  --color-ash: var(--ash);
+  --color-ink-contour: var(--ink-contour);
+  --color-ember: var(--ember);
+  --color-ember-bright: var(--ember-bright);
+  --color-hanko: var(--hanko);
+
+  --font-display: var(--font-cinzel), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--sumi);
+  color: var(--washi);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--sumi);
+  color: var(--washi);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fixed pointer-events-none washi paper grain overlay (zero scroll repaints) */
+.washi-grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='washi'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23washi)'/%3E%3C/svg%3E");
+}
+
+/* Wagara Pattern: Asanoha (Hemp Leaf) — 4% opacity */
+.wagara-asanoha {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23EAE4D7' stroke-opacity='0.045' stroke-width='0.8'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Cpath d='M30 0 L30 60 M0 30 L60 30'/%3E%3Cpath d='M15 15 L45 45 M45 15 L15 45'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Wagara Pattern: Seigaiha (Ocean Waves) — 4.5% opacity */
+.wagara-seigaiha {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23EAE4D7' stroke-opacity='0.045' stroke-width='0.8'%3E%3Cpath d='M0 40 A20 20 0 0 1 40 40 M8 40 A12 12 0 0 1 32 40 M15 40 A5 5 0 0 1 25 40'/%3E%3Cpath d='M40 40 A20 20 0 0 1 80 40 M48 40 A12 12 0 0 1 72 40 M55 40 A5 5 0 0 1 65 40'/%3E%3Cpath d='M-20 20 A20 20 0 0 1 20 20 M20 20 A20 20 0 0 1 60 20 M60 20 A20 20 0 0 1 100 20'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Tategaki (Vertical scroll inscription) */
+.tategaki {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Display typography rule: Cinzel uppercase + sword-cut tracking */
+.display-heading {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Woodblock Ukiyo-e Panel (sharp 2px max radius, thick ink contour shadow) */
+.woodblock-panel {
+  border: 1px solid var(--slate-mist);
+  border-radius: 2px;
+  background-color: var(--wood);
+  box-shadow: 4px 4px 0 0 var(--ink-contour);
+  transition:
+    border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.woodblock-panel:hover {
+  border-color: var(--ember);
+  box-shadow:
+    5px 5px 0 0 var(--ink-contour),
+    0 0 28px -8px var(--ember-glow);
+}
+
+/* Elemental Woodblock CTA Button (thick ink contour + ember fill) */
+.ember-cta {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid var(--ink-contour);
+  border-radius: 2px;
+  background: linear-gradient(135deg, var(--ember) 0%, #c05e24 100%);
+  color: var(--ink-contour);
+  box-shadow:
+    3px 3px 0 0 var(--ink-contour),
+    inset 0 1px 0 rgba(255, 236, 210, 0.35);
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.25s ease;
+}
+
+.ember-cta:hover {
+  transform: translate(-1px, -1px);
+  box-shadow:
+    4px 4px 0 0 var(--ink-contour),
+    0 8px 24px -6px rgba(217, 119, 54, 0.45);
+  filter: brightness(1.06);
+}
+
+.ember-cta:active {
+  transform: translate(1px, 1px) scale(0.985);
+  box-shadow: 1px 1px 0 0 var(--ink-contour);
+}
+
+/* Sword-slash brush sweep on hover */
+.slash-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.slash-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 35%,
+    rgba(232, 156, 84, 0.14) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.slash-sweep:hover::after {
+  transform: translateX(120%);
+}
+
+/* Hanko Vermilion Seal */
+.hanko-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--hanko);
+  border-radius: 2px;
+  color: var(--hanko);
+  background-color: rgba(185, 56, 44, 0.08);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Ember float animation (GPU transform/opacity only) */
+@keyframes emberDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(28px, -110px, 0) scale(0.35);
+    opacity: 0;
+  }
+}
+
+.ember-particle {
+  animation: emberDrift var(--drift-duration, 9s) ease-in-out infinite;
+  animation-delay: var(--drift-delay, 0s);
+  will-change: transform, opacity;
+}
+
+/* Reduced motion & touch device graceful degradation */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ember-particle,
+  .slash-sweep::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .woodblock-panel,
+  .ember-cta {
+    transition: none !important;
+  }
+}
+
+@media (hover: none) {
+  .slash-sweep::after {
+    display: none;
+  }
+}
+
+/* Focus ring for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--ember-bright);
+  outline-offset: 3px;
 }
