@@ -122,23 +122,6 @@ export function HeroAnimated() {
               <ArrowDownRight size={18} weight="regular" aria-hidden="true" />
             </a>
           </div>
-
-          {/* Metrics Row */}
-          <dl
-            data-hero-reveal
-            className="mt-12 grid grid-cols-1 gap-6 border-t border-slate-mist pt-8 sm:grid-cols-3"
-          >
-            {HERO_DATA.metrics.map((metric) => (
-              <div key={metric.label} className="space-y-1">
-                <dt className="display-heading text-xl font-bold text-ember-bright sm:text-2xl">
-                  {metric.value}
-                </dt>
-                <dd className="text-xs leading-relaxed text-ash">
-                  {metric.label}
-                </dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
         {/* Right-Aligned Ukiyo-e Woodblock Frame & Tategaki (5 cols) */}

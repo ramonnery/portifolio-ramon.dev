@@ -68,11 +68,6 @@ export const HERO_DATA = {
     "ramon.dev é o portfólio de Ramon, desenvolvedor formado em Análise e Desenvolvimento de Sistemas com MBA em Business Analyst, especializado em sites de alta performance, aplicativos sob medida e automações inteligentes para empresas e uso pessoal.",
   primaryCta: "Falar no WhatsApp",
   secondaryCta: "Explorar Projetos",
-  metrics: [
-    { value: "ADS + MBA", label: "Tecnologia e Business Analyst" },
-    { value: "< 1.4s", label: "Meta de carregamento LCP" },
-    { value: "100%", label: "Foco em resultado mensurável" },
-  ],
 };
 
 export const PAIN_POINTS = [
@@ -314,10 +309,5 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: "Os sites já vêm otimizados para celular e Google (SEO)?",
     answer:
       "Sim. Todos os projetos são construídos com abordagem mobile-first, HTML semântico, carregamento rápido e estrutura de SEO/AEO preparada para buscadores e mecanismos de IA.",
-  },
-  {
-    question: "Qual é o diferencial de unir ADS com MBA em Business Analyst?",
-    answer:
-      "Permite traduzir problemas reais de negócio em software enxuto. Em vez de apenas programar telas, estruturo soluções que reduzem retrabalho e geram resultado mensurável.",
   },
 ];

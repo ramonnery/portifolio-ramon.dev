@@ -135,9 +135,13 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
+      suppressHydrationWarning
       className={`${cinzel.variable} ${plusJakartaSans.variable}`}
     >
-      <body className="min-h-screen bg-sumi text-washi antialiased selection:bg-ember selection:text-ink-contour">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen bg-sumi text-washi antialiased selection:bg-ember selection:text-ink-contour"
+      >
         <JsonLdSchemas />
         <div className="washi-grain-overlay" aria-hidden="true" />
         {children}
